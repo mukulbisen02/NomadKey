@@ -1,0 +1,5 @@
+AUDIT_REPORT.md
+node_modules/
+QUICK_REFERENCE.md
+**/DS_Store
+.env

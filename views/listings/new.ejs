@@ -1,0 +1,122 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container mt-4 mb-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-lg border-0 rounded-4">
+        <h3 class="text-center mt-4">Create a New Listing</h3>
+        <div class="card-body ps-3 pe-3 pb-4 ms-2">
+          <form
+            method="POST"
+            action="/listings"
+            novalidate
+            class="needs-validation w-100 mt-2"
+            enctype="multipart/form-data"
+          >
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input
+                name="listing[title]"
+                placeholder="Add a catchy title"
+                type="text"
+                class="form-control"
+                required
+              />
+              <div class="valid-feedback">* Title looks good!</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea
+                name="listing[description]"
+                placeholder="More about..."
+                class="form-control"
+                required
+              ></textarea>
+              <div class="invalid-feedback">
+                * Please enter a short description
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="image" class="form-label">Upload Image</label>
+              <input
+                name="listing[image]"
+                type="file"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="row g-3">
+              <div class="mb-3 col-md-4">
+                <label for="price" class="form-label">Price</label>
+                <input
+                  name="listing[price]"
+                  placeholder="$"
+                  type="number"
+                  class="form-control w-100"
+                  required
+                />
+                <div class="invalid-feedback">* Price shoud be valid</div>
+              </div>
+
+              <div class="mb-3 col-md-8">
+                <label for="country" class="form-label">Country</label>
+                <input
+                  name="listing[country]"
+                  placeholder="Country"
+                  type="text"
+                  class="form-control w-100"
+                  required
+                />
+                <div class="invalid-feedback">
+                  * Country name shoud be valid
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="category" class="form-label">Category</label>
+              <select
+                name="listing[category]"
+                id="category"
+                class="form-control w-100"
+                required
+              >
+                <option value="">Select a category</option>
+                <option value="All">All</option>
+                <option value="Trending">Trending</option>
+                <option value="Rooms">Rooms</option>
+                <option value="Iconic Cities">Iconic Cities</option>
+                <option value="Mountains">Mountains</option>
+                <option value="Castles">Castles</option>
+                <option value="Amazing Pools">Amazing Pools</option>
+                <option value="Camping">Camping</option>
+                <option value="Farms">Farms</option>
+                <option value="Arctic">Arctic</option>
+                <option value="Domes">Domes</option>
+                <option value="Boats">Boats</option>
+              </select>
+              <div class="invalid-feedback">* Category should be valid</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input
+                name="listing[location]"
+                placeholder="Add Location"
+                type="text"
+                class="form-control"
+                required
+              />
+              <div class="invalid-feedback">* Location shoud be valid</div>
+            </div>
+
+            <button class="btn add-btn mt-3">Add</button>
+            <button type="reset" class="btn reset-btn mt-3 ms-3">Reset</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
